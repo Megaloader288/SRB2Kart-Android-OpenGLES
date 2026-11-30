@@ -10,7 +10,7 @@ def sub(rel, old, new):
     if old not in s:
         raise SystemExit("PATCH FAILED: text not found in %s:\n%s" % (rel, old[:120]))
     s = s.replace(old, new, 1)
-    open(path, "w", encoding="utf-8", errors="surrogateescape").write(s)
+    open(path, "w", encoding="utf-8", errors="surrogateescape", newline="\n").write(s)
 
 T = "\t"
 
@@ -193,7 +193,7 @@ sub("doomdef.h",
 
 def append(rel, text):
     path = os.path.join(src, rel)
-    with open(path, "a", encoding="utf-8", errors="surrogateescape") as f:
+    with open(path, "a", encoding="utf-8", errors="surrogateescape", newline="\n") as f:
         f.write(text)
 
 # ---------- touch UI ----------
@@ -435,5 +435,12 @@ sub("sdl/i_main.c",
 sub("sdl/i_main.c", "#include <errno.h>\n#endif\n", "#include <errno.h>\nvoid Android_InstallCrashLogger(void);\n#endif\n")
 sub("sdl/i_main.c", T + "I_StartupSystem();\n",
     T + "I_StartupSystem();\n#ifdef __ANDROID__\n" + T + "Android_InstallCrashLogger(); // crash details go into the log file\n#endif\n")
+
+# second screen (Retroid Pocket Duo etc.): live minimap + item, drawn by sdl/i_dualscreen.c once per frame
+sub("sdl/i_video.c",
+    "void I_FinishUpdate(void)\n{\n",
+    "void I_DualScreenUpdate(void); // i_dualscreen.c\n"
+    "void I_FinishUpdate(void)\n{\n"
+    + T + "I_DualScreenUpdate();\n")
 
 print("Android changes applied.")

@@ -37,7 +37,7 @@ fi
 git -C kart checkout -f -q 44b4a6852858eebba5f9f50da2ac9f4b2889ad1a
 git -C kart clean -fdq
 "$PYTHON" overlay/apply_android_changes.py kart/src
-cp overlay/i_touch.c overlay/i_touch.h overlay/i_crash.c kart/src/sdl/
+cp overlay/i_touch.c overlay/i_touch.h overlay/i_crash.c overlay/i_dualscreen.c kart/src/sdl/
 
 [ -f sdl2.tgz ] || curl -fsSL -o sdl2.tgz https://github.com/libsdl-org/SDL/releases/download/release-2.30.9/SDL2-2.30.9.tar.gz
 [ -f mixer.tgz ] || curl -fsSL -o mixer.tgz https://github.com/libsdl-org/SDL_mixer/releases/download/release-2.8.0/SDL2_mixer-2.8.0.tar.gz

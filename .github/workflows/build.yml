@@ -65,4 +65,4 @@ jobs:
           gh release create "build-${{ github.run_number }}" work/out/*.apk \
             --repo "${{ github.repository }}" \
             --title "SRB2Kart Android build ${{ github.run_number }}" \
-            --notes "SRB2Kart-debug.apk / SRB2Kart-fast.apk: software renderer. SRB2Kart-GL-fast.apk (if present): OpenGL ES 1.1 renderer with 3D models (stable). SRB2Kart-GL-OneView-fast.apk (if present): the OpenGL ES 1.1 build where 2 or more local players share one full-screen view, so the screen is never split. Install one, then copy the game files to /sdcard/SRB2Kart."
+            --notes "SRB2Kart-debug.apk / SRB2Kart-fast.apk: software renderer. SRB2Kart-GL-fast.apk (if present): OpenGL ES 1.1 renderer with 3D models (stable). SRB2Kart-GL-OneView-fast.apk (if present): the OpenGL ES 1.1 build where 2 or more local players share one full-screen view, so the screen is never split. On dual-screen devices (Retroid Pocket Duo) every APK shows a live minimap and your item on the second screen; tap it to switch to the bird's-eye radar view. Install one, then copy the game files to /sdcard/SRB2Kart."

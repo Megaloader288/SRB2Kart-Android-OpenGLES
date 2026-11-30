@@ -152,7 +152,8 @@ LOCAL_SRC_FILES := \
     kart/y_inter.c \
     kart/z_zone.c \
     kart/sdl/i_touch.c \
-    kart/sdl/i_crash.c
+    kart/sdl/i_crash.c \
+    kart/sdl/i_dualscreen.c
 
 LOCAL_SHARED_LIBRARIES := SDL2 SDL2_mixer
 LOCAL_LDLIBS := -lz -llog -landroid
